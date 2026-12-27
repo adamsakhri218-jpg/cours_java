@@ -116,6 +116,8 @@ TELEGRAM_BOT_USERNAME=
 spring.profiles.active=discord,telegram
 ```
 
+Pour utiliser un seul des deux, garder uniquement son nom, par exemple `spring.profiles.active=telegram`.
+
 ## Démarrage
 
 Démarrer dans cet ordre : Discovery Service, Customer Service, Ebank Service, Gateway Service, puis Ebank Bot. Le bot démarre en dernier, car il se connecte aux serveurs MCP.
@@ -137,10 +139,20 @@ Démarrer dans cet ordre : Discovery Service, Customer Service, Ebank Service, G
 | Serveurs MCP et client MCP | Réalisé et testé |
 | Client REST | Réalisé et testé |
 | Client Discord | Code réalisé, test à faire |
-| Client Telegram | En cours |
+| Client Telegram | Réalisé et testé |
 
-## Résultat
+## Résultats
+
+### Client REST
 
 Question posée : « Je veux la liste des clients ». L'agent récupère les données de Customer Service via MCP :
 
 ![Liste des clients retournée par le chatbot](docs/images/chat-liste-clients.png)
+
+### Client Telegram
+
+Le bot Telegram utilise le même agent. Il répond aux questions sur les clients (Customer Service) et sur les comptes (Ebank Service) :
+
+| « Liste des clients » | « Les comptes du client 1 » |
+| --- | --- |
+| <img src="docs/images/telegram-liste-clients.png" alt="Liste des clients dans Telegram" width="320"> | <img src="docs/images/telegram-comptes-client.png" alt="Comptes du client 1 dans Telegram" width="320"> |
