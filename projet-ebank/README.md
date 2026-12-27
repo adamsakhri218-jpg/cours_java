@@ -61,3 +61,86 @@ Interfaces : [Eureka](http://localhost:8761), [Swagger Customer](http://localhos
 ## Conclusion
 
 Cette première partie du projet met en pratique une architecture microservices avec Spring Cloud, la découverte dynamique des services, le routage, la communication interservices et la tolérance aux pannes.
+
+---
+
+# Projet Ebank — Partie 2 : Agent IA et MCP
+
+## Description
+
+Cette deuxième partie, basée sur la [partie 2 du cours](https://www.youtube.com/watch?v=JHvxSZTWSsY), ajoute un chatbot à l'application bancaire. L'utilisateur pose une question en langage naturel et l'agent IA interroge les microservices avec le protocole MCP (Model Context Protocol).
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Navigateur / Swagger] --> BOT[Ebank Bot : 8058]
+    TG[Telegram] --> BOT
+    DC[Discord] --> BOT
+    BOT -->|API compatible OpenAI| LLM[LLM : Groq]
+    BOT -->|MCP Streamable HTTP| C[Customer Service : 8056]
+    BOT -->|MCP Streamable HTTP| B[Ebank Service : 8057]
+    BOT -. Enregistrement .-> E[Eureka : 8761]
+```
+
+## Technologies ajoutées
+
+Spring AI 1.1.2 (client OpenAI, serveur MCP, client MCP), Groq (`openai/gpt-oss-120b`), Telegram Bots 6.9.7.1 et Spring Boot Starter Discord 5.0.4.
+
+## Fonctionnement
+
+- **Serveurs MCP :** les méthodes de `CustomerService` et `EbankService` sont exposées avec `@McpTool`, sur le endpoint `/mcp` de chaque service.
+- **Client MCP :** au démarrage, `ebank-bot` se connecte aux deux serveurs et découvre leurs outils.
+- **Agent :** `EbankAIAgent` contient la mémoire de conversation, les outils et le prompt système qui limite les réponses aux clients et aux comptes.
+- **Canaux :** le même agent sert au contrôleur REST et aux clients Discord et Telegram.
+
+| Service | Outils MCP exposés |
+| --- | --- |
+| `customer-service` | `getAllCustomers`, `findCustomerById`, `saveCustomer` |
+| `ebank-service` | `getAllBankAccounts`, `getBankAccountById`, `save` |
+
+## Configuration
+
+Les clés ne sont pas publiées dans le dépôt. Dans `ebank-bot/src/main/resources`, copier `secrets.properties.example` sous le nom `secrets.properties`, puis remplir :
+
+```properties
+OPENAI_API_KEY=
+DISCORD_TOKEN=
+TELEGRAM_TOKEN=
+TELEGRAM_BOT_USERNAME=
+```
+
+`OPENAI_API_KEY` contient la clé Groq. Pour activer Telegram et Discord, décommenter dans `application.properties` :
+
+```properties
+spring.profiles.active=discord,telegram
+```
+
+## Démarrage
+
+Démarrer dans cet ordre : Discovery Service, Customer Service, Ebank Service, Gateway Service, puis Ebank Bot. Le bot démarre en dernier, car il se connecte aux serveurs MCP.
+
+## Tester le chatbot
+
+| URL | Description |
+| --- | --- |
+| `http://localhost:8058/chat?query=Bonjour` | Test du LLM |
+| `http://localhost:8058/chat?query=Je veux la liste des clients` | Appel du serveur MCP de Customer Service |
+| `http://localhost:8058/chat?query=Je veux les comptes du client 1` | Appel du serveur MCP d'Ebank Service |
+| `http://localhost:9999/ebank-bot/chat?query=Je veux la liste des clients` | Chatbot via Gateway |
+
+## Avancement
+
+| Fonctionnalité | État |
+| --- | --- |
+| Agent IA, mémoire et prompt système | Réalisé |
+| Serveurs MCP et client MCP | Réalisé et testé |
+| Client REST | Réalisé et testé |
+| Client Discord | Code réalisé, test à faire |
+| Client Telegram | En cours |
+
+## Résultat
+
+Question posée : « Je veux la liste des clients ». L'agent récupère les données de Customer Service via MCP :
+
+![Liste des clients retournée par le chatbot](docs/images/chat-liste-clients.png)
