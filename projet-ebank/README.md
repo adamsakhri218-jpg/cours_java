@@ -173,6 +173,9 @@ Angular 22, Bootstrap 5.3 et Bootstrap Icons.
 
 - **Navigation :** le menu Bootstrap utilise `routerLink` et la page choisie s'affiche dans `<router-outlet>`.
 - **Liste des comptes :** le composant `Accounts` appelle `http://localhost:9999/ebank-service/accounts` avec `HttpClient` et affiche la réponse avec le pipe `async`.
+- **État de la requête :** `AccountListState` contient les comptes ou un message d'erreur. Les opérateurs RxJS `map` et `catchError` créent cet état, et la page affiche le tableau ou l'erreur.
+- **Chargement :** un intercepteur HTTP active `LoadingService` avant chaque requête et le désactive à la fin, ce qui affiche un spinner.
+- **Chatbot :** la page `/bot` contient le formulaire. L'appel à l'agent IA est en cours de réalisation.
 - **CORS :** la Gateway autorise les requêtes venant de `http://localhost:4200`.
 
 ## Démarrage
@@ -196,3 +199,7 @@ Projet Angular créé :
 Liste des comptes récupérée via la Gateway :
 
 ![Liste des comptes dans Angular](docs/images/angular-liste-comptes.png)
+
+Formulaire du chatbot :
+
+![Formulaire du chatbot dans Angular](docs/images/angular-formulaire-bot.png)

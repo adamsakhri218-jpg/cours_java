@@ -1,24 +1,31 @@
-@if (accounts$ | async; as accountList) {
-<table class="table">
-  <thead>
-  <tr>
-    <th>ID</th>
-    <th>Balance</th>
-    <th>Created At</th>
-    <th>Type</th>
-    <th>Customer</th>
-  </tr>
-  </thead>
-  <tbody>
-  @for (account of accountList; track account.id) {
-  <tr>
-    <td>{{ account.id }}</td>
-    <td>{{ account.balance }}</td>
-    <td>{{ account.createdAt }}</td>
-    <td>{{ account.type }}</td>
-    <td>{{ account.customerId }}</td>
-  </tr>
+@if (loadingService.isLoading()) {
+  <div class="spinner-border text-primary" role="status"></div>
+}
+@if (accounts$ | async; as state) {
+  @if (state.status === requestStatus.ERROR) {
+    <div class="text-danger">{{ state.errorMessage }}</div>
+  } @else if (state.status === requestStatus.SUCCESS) {
+    <table class="table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Balance</th>
+          <th>Created At</th>
+          <th>Type</th>
+          <th>Customer</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (account of state.accounts; track account.id) {
+          <tr>
+            <td>{{ account.id }}</td>
+            <td>{{ account.balance }}</td>
+            <td>{{ account.createdAt }}</td>
+            <td>{{ account.type }}</td>
+            <td>{{ account.customerId }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
   }
-  </tbody>
-</table>
 }

@@ -6,6 +6,14 @@ export interface Account {
   customerId: number;
 }
 
-export interface accountList {
-  accounts : Account[]
+export enum RequestStatus {
+  SUCCESS,
+  ERROR,
+}
+
+// Etat de la requete : soit la liste des comptes, soit un message d'erreur
+export interface AccountListState {
+  accounts?: Account[];
+  status: RequestStatus;
+  errorMessage?: string;
 }
