@@ -1,8 +1,16 @@
 <div class="card">
   <div class="card-body">
     <input type="text" class="form-control" style="display: inline; width: 80%" [(ngModel)]="query">
-    <button class="btn btn-primary" style="display: inline; margin: 6px" (click)="askAgent()">
+    <button class="btn btn-primary" style="display: inline; margin: 6px" (click)="askAgentStream()">
       <i class="bi bi-search"></i>
     </button>
+    @if (loadingService.isLoading()) {
+    <div class="spinner-border text-primary" role="status"></div>
+    }
+  </div>
+  <div class="card-body">
+    @if (response$ | async; as response) {
+    <markdown [data]="response"></markdown>
+    }
   </div>
 </div>

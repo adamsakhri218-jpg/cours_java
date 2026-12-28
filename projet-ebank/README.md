@@ -167,7 +167,7 @@ Cette troisième partie, basée sur la [partie 3 du cours](https://www.youtube.c
 
 ## Technologies
 
-Angular 22, Bootstrap 5.3 et Bootstrap Icons.
+Angular 22, Bootstrap 5.3, Bootstrap Icons et ngx-markdown.
 
 ## Fonctionnement
 
@@ -175,12 +175,13 @@ Angular 22, Bootstrap 5.3 et Bootstrap Icons.
 - **Liste des comptes :** le composant `Accounts` appelle `http://localhost:9999/ebank-service/accounts` avec `HttpClient` et affiche la réponse avec le pipe `async`.
 - **État de la requête :** `AccountListState` contient les comptes ou un message d'erreur. Les opérateurs RxJS `map` et `catchError` créent cet état, et la page affiche le tableau ou l'erreur.
 - **Chargement :** un intercepteur HTTP active `LoadingService` avant chaque requête et le désactive à la fin, ce qui affiche un spinner.
-- **Chatbot :** la page `/bot` contient le formulaire. L'appel à l'agent IA est en cours de réalisation.
+- **Chatbot :** la page `/bot` envoie la question à l'agent IA via la Gateway et met la réponse en forme avec `ngx-markdown`.
+- **Streaming :** `ebank-bot` expose `/chat/stream`, qui retourne un `Flux<String>`. Angular lit les morceaux reçus avec `observe: 'events'` et `reportProgress`.
 - **CORS :** la Gateway autorise les requêtes venant de `http://localhost:4200`.
 
 ## Démarrage
 
-Démarrer Discovery Service, Customer Service, Ebank Service et Gateway Service, puis :
+Démarrer Discovery Service, Customer Service, Ebank Service, Gateway Service et Ebank Bot, puis :
 
 ```bash
 cd angular-front
@@ -203,3 +204,7 @@ Liste des comptes récupérée via la Gateway :
 Formulaire du chatbot :
 
 ![Formulaire du chatbot dans Angular](docs/images/angular-formulaire-bot.png)
+
+Réponse du chatbot, obtenue via MCP et affichée en tableau :
+
+![Réponse du chatbot dans Angular](docs/images/angular-chatbot.png)
