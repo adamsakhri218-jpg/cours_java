@@ -156,3 +156,43 @@ Le bot Telegram utilise le même agent. Il répond aux questions sur les clients
 | « Liste des clients » | « Les comptes du client 1 » |
 | --- | --- |
 | <img src="docs/images/telegram-liste-clients.png" alt="Liste des clients dans Telegram" width="320"> | <img src="docs/images/telegram-comptes-client.png" alt="Comptes du client 1 dans Telegram" width="320"> |
+
+---
+
+# Projet Ebank — Partie 3 : Front-end Angular
+
+## Description
+
+Cette troisième partie, basée sur la [partie 3 du cours](https://www.youtube.com/watch?v=wDheR7_2jkQ), ajoute une interface web Angular. Elle communique avec les microservices en passant par la Gateway.
+
+## Technologies
+
+Angular 22, Bootstrap 5.3 et Bootstrap Icons.
+
+## Fonctionnement
+
+- **Navigation :** le menu Bootstrap utilise `routerLink` et la page choisie s'affiche dans `<router-outlet>`.
+- **Liste des comptes :** le composant `Accounts` appelle `http://localhost:9999/ebank-service/accounts` avec `HttpClient` et affiche la réponse avec le pipe `async`.
+- **CORS :** la Gateway autorise les requêtes venant de `http://localhost:4200`.
+
+## Démarrage
+
+Démarrer Discovery Service, Customer Service, Ebank Service et Gateway Service, puis :
+
+```bash
+cd angular-front
+npm install
+ng serve
+```
+
+L'application est disponible sur `http://localhost:4200`.
+
+## Résultats
+
+Projet Angular créé :
+
+![Page de démarrage Angular](docs/images/angular-demarrage.png)
+
+Liste des comptes récupérée via la Gateway :
+
+![Liste des comptes dans Angular](docs/images/angular-liste-comptes.png)

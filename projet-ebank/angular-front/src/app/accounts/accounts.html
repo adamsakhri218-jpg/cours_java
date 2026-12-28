@@ -1,0 +1,24 @@
+@if (accounts$ | async; as accountList) {
+<table class="table">
+  <thead>
+  <tr>
+    <th>ID</th>
+    <th>Balance</th>
+    <th>Created At</th>
+    <th>Type</th>
+    <th>Customer</th>
+  </tr>
+  </thead>
+  <tbody>
+  @for (account of accountList; track account.id) {
+  <tr>
+    <td>{{ account.id }}</td>
+    <td>{{ account.balance }}</td>
+    <td>{{ account.createdAt }}</td>
+    <td>{{ account.type }}</td>
+    <td>{{ account.customerId }}</td>
+  </tr>
+  }
+  </tbody>
+</table>
+}
